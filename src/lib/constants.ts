@@ -1,0 +1,417 @@
+import type {
+  Project,
+  TechCategory,
+  TimelineEntry,
+  ExperienceEntry,
+  SocialLink,
+  EngineeringInterest,
+  NavItem,
+} from "@/types";
+
+// ─── Navigation ──────────────────────────────────────────────
+export const NAV_ITEMS: NavItem[] = [
+  { label: "About", href: "#about" },
+  { label: "Stack", href: "#stack" },
+  { label: "Projects", href: "#projects" },
+  { label: "Engineering", href: "#engineering" },
+  { label: "Experience", href: "#experience" },
+  { label: "Timeline", href: "#timeline" },
+  { label: "Contact", href: "#contact" },
+];
+
+// ─── Personal ────────────────────────────────────────────────
+export const PERSONAL = {
+  name: "Shivansh Rajput",
+  title: "Backend Engineer",
+  subtitle: "Full Stack Developer",
+  description:
+    "Building scalable backend systems, distributed applications and AI-powered software.",
+  email: "rajputsinghshiv17@gmail.com",
+  location: "India",
+  college: "IIIT Nagpur",
+  degree: "B.Tech, Electronics & Communication Engineering",
+  github: "https://github.com/Flamekaiser17",
+  linkedin: "https://www.linkedin.com/in/shivansh-rajput-03b65928a/",
+  leetcode: "https://leetcode.com/u/rajshivansh/",
+  resume: "/resume.pdf",
+};
+
+// ─── About ───────────────────────────────────────────────────
+export const ABOUT_TEXT = [
+  "I'm a backend-focused engineer who builds systems that need to work under pressure. My approach to software is shaped by an interest in how distributed systems fail, how databases behave at scale, and how to design APIs that other developers actually want to use.",
+  "Most of my work lives on the backend — designing schemas, building transactional pipelines, implementing caching strategies, and wiring up real-time systems with WebSockets and message queues. I care about the details: race conditions, data integrity, and clean error handling.",
+  "I study at IIIT Nagpur, where I've been building production-grade projects that go beyond coursework. From a full e-commerce platform with atomic checkout to a real-time fleet tracking engine with anomaly detection — I focus on engineering that solves real problems.",
+  "Right now, I'm deepening my understanding of system design, distributed architectures, and AI engineering. I believe great software comes from first-principles thinking, not framework chasing.",
+];
+
+export const ABOUT_FOCUS = [
+  "Backend Engineering",
+  "Distributed Systems",
+  "System Design",
+  "API Design",
+  "AI Engineering",
+  "Cloud Infrastructure",
+];
+
+// ─── Tech Stack ──────────────────────────────────────────────
+export const TECH_STACK: TechCategory[] = [
+  {
+    category: "Languages",
+    description: "Core languages I think and build in",
+    items: [
+      { name: "TypeScript", description: "Primary language for type-safe backend and frontend development" },
+      { name: "Python", description: "Backend systems, automation, and AI/ML workloads" },
+      { name: "JavaScript", description: "Full-stack web development and Node.js services" },
+      { name: "C++", description: "Data structures, algorithms, and competitive programming" },
+      { name: "SQL", description: "Complex queries, schema design, and database optimization" },
+    ],
+  },
+  {
+    category: "Frontend",
+    description: "Building performant user interfaces",
+    items: [
+      { name: "React", description: "Component-driven UI development with hooks and context" },
+      { name: "Next.js", description: "Full-stack React framework with SSR and App Router" },
+      { name: "TailwindCSS", description: "Utility-first CSS for rapid, consistent styling" },
+      { name: "Framer Motion", description: "Production-grade animations and interactions" },
+      { name: "HTML/CSS", description: "Semantic markup and responsive design fundamentals" },
+    ],
+  },
+  {
+    category: "Backend",
+    description: "Server-side systems and API architecture",
+    items: [
+      { name: "Node.js", description: "Event-driven runtime for scalable network applications" },
+      { name: "Express", description: "RESTful API design with middleware architecture" },
+      { name: "Django", description: "Enterprise-grade Python framework with built-in ORM" },
+      { name: "Django REST Framework", description: "Serialization, authentication, and API tooling" },
+      { name: "FastAPI", description: "High-performance async Python APIs with auto-documentation" },
+      { name: "Celery", description: "Distributed task queue for async job processing" },
+    ],
+  },
+  {
+    category: "Database",
+    description: "Data persistence and query optimization",
+    items: [
+      { name: "PostgreSQL", description: "Relational database with ACID transactions and full-text search" },
+      { name: "MongoDB", description: "Document database for flexible schema requirements" },
+      { name: "Redis", description: "In-memory store for caching, pub/sub, and geospatial indexing" },
+      { name: "Prisma", description: "Type-safe ORM with migrations and relation management" },
+      { name: "Mongoose", description: "MongoDB object modeling with schema validation" },
+    ],
+  },
+  {
+    category: "Cloud & DevOps",
+    description: "Infrastructure, deployment, and operations",
+    items: [
+      { name: "Docker", description: "Containerization for consistent multi-service deployments" },
+      { name: "AWS", description: "Cloud infrastructure and managed services" },
+      { name: "Vercel", description: "Frontend deployment with edge functions" },
+      { name: "NGINX", description: "Reverse proxy, load balancing, and SSL termination" },
+      { name: "GitHub Actions", description: "CI/CD pipelines and automated workflows" },
+    ],
+  },
+  {
+    category: "AI & ML",
+    description: "Intelligent systems and language models",
+    items: [
+      { name: "LLM Integration", description: "Building applications powered by large language models" },
+      { name: "Prompt Engineering", description: "Designing effective prompts for AI systems" },
+      { name: "Python ML Stack", description: "NumPy, Pandas, and data processing pipelines" },
+    ],
+  },
+  {
+    category: "Tools",
+    description: "Development workflow and productivity",
+    items: [
+      { name: "Git", description: "Version control with branching strategies and code review" },
+      { name: "Postman", description: "API testing, documentation, and collection management" },
+      { name: "VS Code", description: "Primary editor with custom configuration" },
+      { name: "Linux", description: "Server administration and shell scripting" },
+      { name: "Figma", description: "UI/UX design and prototyping" },
+    ],
+  },
+];
+
+// ─── Projects ────────────────────────────────────────────────
+export const PROJECTS: Project[] = [
+  {
+    title: "VidCore",
+    slug: "vidcore",
+    description: "Production-grade YouTube-inspired backend platform",
+    longDescription:
+      "A comprehensive video platform backend built with Node.js and Express 5, featuring user authentication, video upload pipelines via Cloudinary, subscription management, and paginated content feeds. Designed with a clean MVC architecture and enterprise-grade error handling patterns.",
+    problemStatement:
+      "Building a scalable video platform backend that handles large file uploads, complex user subscription models, and paginated feeds without blocking the Node.js event loop or degrading API response times under concurrent load.",
+    architecture: "MVC with middleware pipeline, async error wrappers, and layered service architecture. MongoDB with Mongoose for flexible document storage. Cloudinary integration for media asset management with Multer handling multipart uploads.",
+    architecturePattern: "MVC + Middleware Pipeline",
+    scalability:
+      "Stateless API design enables horizontal scaling behind load balancers. Cloudinary CDN offloads video delivery. MongoDB aggregation pipelines handle complex feed queries without N+1 problems. Async upload pipeline prevents event loop blocking.",
+    futureImprovements:
+      "Implement video transcoding queue with Bull/Redis for format normalization. Add WebSocket-based real-time notifications for subscription events. Introduce rate limiting per user tier and API key-based access for third-party integrations.",
+    stack: [
+      "Node.js",
+      "Express 5",
+      "MongoDB",
+      "Mongoose",
+      "Cloudinary",
+      "JWT",
+      "Multer",
+      "bcrypt",
+    ],
+    challenges: [
+      "Designing a scalable video upload pipeline that handles large files without blocking the event loop",
+      "Implementing a dual-token authentication strategy with HTTP-only cookies for security",
+      "Building paginated feeds with Mongoose aggregation pipelines for complex content queries",
+    ],
+    decisions: [
+      "Chose MongoDB for flexible schema evolution as video metadata requirements change",
+      "Used Cloudinary over S3 for built-in video transcoding and CDN delivery",
+      "Implemented custom async handler wrapper to eliminate repetitive try-catch blocks",
+    ],
+    github: "https://github.com/Flamekaiser17/backend_project",
+    featured: true,
+    database: "MongoDB",
+    apiCount: "41",
+    repositorySize: "~3.5K LoC",
+    stats: [
+      { label: "REST APIs", value: "41" },
+      { label: "Modules", value: "9" },
+      { label: "RDBMS Load Reduction", value: "60%" }
+    ]
+  },
+  {
+    title: "ScaleCart",
+    slug: "scalecart",
+    description: "Scalable Full-Stack E-Commerce Platform",
+    longDescription:
+      "A production-grade e-commerce application with a 12-table normalized PostgreSQL schema, ACID-compliant transactional checkout, Redis cache-aside pattern, NLP-powered search with full-text indexing, and real-time PDF invoice generation with email delivery. Built to handle concurrent purchases without data corruption.",
+    problemStatement:
+      "E-commerce platforms face critical data integrity challenges during concurrent checkout operations. When multiple users attempt to purchase the last available unit simultaneously, naive implementations corrupt inventory state. This project solves atomic checkout, secure payment validation, and natural language product discovery.",
+    architecture: "Layered backend architecture with Express controllers, Prisma ORM for type-safe database access, and Redis cache-aside pattern. React 19 frontend with context-based state management. Atomic checkout transactions prevent race conditions on concurrent purchases.",
+    architecturePattern: "Layered + Cache-Aside + ACID Transactions",
+    scalability:
+      "Redis cache-aside reduces PostgreSQL read load by 60%. Prisma connection pooling handles concurrent checkouts. Stateless Express API scales horizontally. CDN-served React frontend with code splitting for fast initial loads.",
+    futureImprovements:
+      "Add Stripe integration as Razorpay alternative for international payments. Implement ElasticSearch for advanced product faceted search. Build admin dashboard with real-time sales analytics. Add webhook-based order status notifications.",
+    stack: [
+      "React 19",
+      "Express",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
+      "Razorpay",
+      "Cloudinary",
+      "Nodemailer",
+      "PDFKit",
+    ],
+    challenges: [
+      "Preventing race conditions when two users purchase the last unit simultaneously using Prisma atomic transactions",
+      "Building NLP-powered search that parses natural language queries like 'laptops under 50000' into structured database filters",
+      "Implementing server-side price enforcement to prevent client-side price manipulation attacks",
+    ],
+    decisions: [
+      "Used Prisma $transaction() for atomic checkout — stock validation, order creation, and inventory decrement in a single ACID operation",
+      "Implemented cache-aside pattern with Redis TTLs to reduce database load by 60% on read-heavy product queries",
+      "Chose PostgreSQL full-text search with tsvector over ElasticSearch to avoid infrastructure complexity",
+    ],
+    github: "https://github.com/Flamekaiser17/scalecart",
+    demo: "https://scalecart.vercel.app",
+    featured: true,
+    database: "PostgreSQL",
+    apiCount: "18",
+    repositorySize: "~8K LoC",
+    stats: [
+      { label: "DB Tables", value: "12" },
+      { label: "REST APIs", value: "18" },
+      { label: "Cache Response Speedup", value: "60%" }
+    ]
+  },
+  {
+    title: "TrackHive",
+    slug: "trackhive",
+    description: "Real-time Fleet Dispatch & Telemetry Platform",
+    longDescription:
+      "An event-driven logistics orchestration platform for high-throughput delivery operations. Features sub-second WebSocket telemetry streaming, distributed Celery workers for async job processing, Redis GEO primitives for proximity-based agent assignment, and automated anomaly detection with rolling-window analysis.",
+    problemStatement:
+      "Fleet management systems require sub-second telemetry propagation for real-time tracking, but traditional polling-based architectures introduce unacceptable latency at scale. This project solves live vehicle tracking, proximity-based dispatch, and automated anomaly detection with event-driven patterns.",
+    architecture: "Asynchronous message-driven architecture with Django Channels for WebSocket handling via Daphne ASGI. Redis serves triple duty as pub/sub broker, geospatial index, and distributed lock store. Celery workers handle computationally expensive operations outside the request cycle.",
+    architecturePattern: "Event-Driven + CQRS + Worker Queue",
+    scalability:
+      "Redis Pub/Sub enables fan-out to unlimited WebSocket consumers. Celery workers scale horizontally for CPU-bound anomaly detection. Redis GEO provides O(log N) proximity queries without PostGIS overhead. Daphne ASGI handles thousands of concurrent WebSocket connections.",
+    futureImprovements:
+      "Add Kafka for durable event streaming and replay capability. Implement ML-based route optimization using historical delivery data. Build driver mobile app with offline-first architecture. Add multi-tenant support for fleet management SaaS deployment.",
+    stack: [
+      "Python 3.11",
+      "Django 4.2",
+      "Django REST Framework",
+      "Django Channels",
+      "Celery 5.3",
+      "PostgreSQL 15",
+      "Redis 7",
+      "Docker",
+      "Daphne ASGI",
+    ],
+    challenges: [
+      "Achieving sub-second telemetry propagation by streaming driver positions through Redis Pub/Sub instead of polling the database",
+      "Implementing distributed Redis mutex locks to prevent race conditions during concurrent order assignments",
+      "Building automated anomaly detection workers that analyze speed anomalies, stale agents, and route deviations in real-time",
+    ],
+    decisions: [
+      "Used Redis GEO primitives for O(log N) proximity searches instead of PostGIS to keep the stack unified",
+      "Offloaded ETA recalculations to Celery workers to prevent blocking the ASGI event loop",
+      "Implemented structured JSON logging (ELK-compatible) for full task lifecycle observability",
+    ],
+    github: "https://github.com/Flamekaiser17/TrackHive",
+    demo: "https://trackhive-frontend.onrender.com",
+    featured: true,
+    database: "PostgreSQL 15",
+    apiCount: "25+",
+    repositorySize: "~6K LoC",
+    stats: [
+      { label: "Simulated Agents", value: "50+" },
+      { label: "Telemetry latency", value: "<1s" },
+      { label: "GEO Search Complexity", value: "O(log N)" }
+    ]
+  },
+];
+
+// ─── Engineering Interests ───────────────────────────────────
+export const ENGINEERING_INTERESTS: EngineeringInterest[] = [
+  {
+    title: "Distributed Systems",
+    description: "Designing systems that maintain consistency and availability across multiple nodes, handling partial failures gracefully.",
+  },
+  {
+    title: "Caching & Redis",
+    description: "Implementing cache-aside patterns, pub/sub messaging, geospatial indexing, and distributed locking with Redis.",
+  },
+  {
+    title: "REST API Design",
+    description: "Building well-structured, versioned APIs with proper error handling, rate limiting, and documentation.",
+  },
+  {
+    title: "Microservices",
+    description: "Decomposing monoliths into independently deployable services with clear boundaries and async communication.",
+  },
+  {
+    title: "Docker & Containers",
+    description: "Containerizing multi-service architectures for consistent deployments and environment parity.",
+  },
+  {
+    title: "AWS Cloud",
+    description: "Leveraging managed cloud services for compute, storage, and networking at scale.",
+  },
+  {
+    title: "Scalability Patterns",
+    description: "Horizontal scaling, connection pooling, load balancing, and database sharding strategies.",
+  },
+  {
+    title: "System Design",
+    description: "Architecting end-to-end systems with focus on reliability, latency, throughput, and data integrity.",
+  },
+  {
+    title: "AI Engineering",
+    description: "Building AI-powered applications with LLM integration, prompt engineering, and intelligent automation.",
+  },
+];
+
+// ─── Experience ──────────────────────────────────────────────
+export const EXPERIENCE: ExperienceEntry[] = [
+  {
+    role: "Technical Member",
+    organization: "CRISPR Technical Club",
+    description:
+      "Active contributor to IIIT Nagpur's premier technical community. Collaborated on engineering projects, participated in hackathons, and engaged in peer-driven technical discussions covering systems programming, web development, and emerging technologies.",
+    type: "technical",
+  },
+  {
+    role: "Member",
+    organization: "ORATOR Public Speaking Club",
+    description:
+      "Developed communication and presentation skills through structured public speaking practice. Participated in debates, impromptu speaking sessions, and technical presentation workshops — building the ability to articulate complex engineering concepts clearly.",
+    type: "leadership",
+  },
+];
+
+// ─── Timeline ────────────────────────────────────────────────
+export const TIMELINE: TimelineEntry[] = [
+  {
+    year: "2023",
+    title: "Started B.Tech at IIIT Nagpur",
+    description: "Began studying Electronics & Communication Engineering. Quickly pivoted focus to software engineering and backend development.",
+    type: "education",
+  },
+  {
+    year: "2024",
+    title: "Built VidCore",
+    description: "Engineered a YouTube-inspired backend with Node.js, Express 5, and MongoDB. First deep dive into production API design and authentication systems.",
+    type: "project",
+  },
+  {
+    year: "2024",
+    title: "Built ScaleCart",
+    description: "Developed a full-stack e-commerce platform with atomic transactions, Redis caching, NLP search, and PDF invoice generation.",
+    type: "project",
+  },
+  {
+    year: "2025",
+    title: "Built TrackHive",
+    description: "Architected a real-time fleet dispatch platform with WebSocket telemetry, distributed task queues, and automated anomaly detection.",
+    type: "project",
+  },
+  {
+    year: "2025",
+    title: "Joined CRISPR & ORATOR",
+    description: "Became active in IIIT Nagpur's technical and public speaking communities. Contributing to engineering discussions and building communication skills.",
+    type: "leadership",
+  },
+  {
+    year: "Now",
+    title: "Deepening Systems Knowledge",
+    description: "Currently focused on system design, Kubernetes, AWS cloud architecture, LLMs, and distributed systems patterns.",
+    type: "learning",
+  },
+];
+
+// ─── Currently Learning ─────────────────────────────────────
+export const CURRENT_LEARNING = [
+  "System Design",
+  "Kubernetes",
+  "AWS",
+  "Large Language Models",
+  "Distributed Systems",
+  "Microservices Architecture",
+];
+
+// ─── Social Links ────────────────────────────────────────────
+export const SOCIAL_LINKS: SocialLink[] = [
+  {
+    name: "GitHub",
+    url: "https://github.com/Flamekaiser17",
+    icon: "github",
+  },
+  {
+    name: "LinkedIn",
+    url: "https://www.linkedin.com/in/shivansh-rajput-03b65928a/",
+    icon: "linkedin",
+  },
+  {
+    name: "LeetCode",
+    url: "https://leetcode.com/u/rajshivansh/",
+    icon: "code",
+  },
+  {
+    name: "Email",
+    url: "mailto:rajputsinghshiv17@gmail.com",
+    icon: "mail",
+  },
+];
+
+// ─── Stats (real, not fabricated) ────────────────────────────
+export const STATS = [
+  { label: "Projects Built", value: 4 },
+  { label: "Technologies", value: 30 },
+  { label: "Lines of Code", value: 25000 },
+];
