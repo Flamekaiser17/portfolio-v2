@@ -17,7 +17,6 @@ import {
   FileText,
   ArrowUp,
   Link,
-  Loader2,
 } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
 import { useToast } from "@/components/ui/toast";
@@ -57,7 +56,6 @@ const socialTrackMap: Record<string, (() => void) | undefined> = {
 
 export function CommandMenu() {
   const [open, setOpen] = useState(false);
-  const [resumeLoading, setResumeLoading] = useState(false);
   const { theme, setTheme } = useTheme();
   const { toast } = useToast();
 
@@ -87,21 +85,11 @@ export function CommandMenu() {
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
-  const handleResumeDownload = useCallback(async () => {
-    if (resumeLoading) return;
-    setResumeLoading(true);
+  const handleResumeDownload = useCallback(() => {
     setOpen(false);
-    try {
-      const res = await fetch(PERSONAL.resume, { method: "HEAD" });
-      if (!res.ok) throw new Error("Resume not found");
-      trackResumeDownload();
-      window.open(PERSONAL.resume, "_blank");
-    } catch {
-      toast("Resume is currently unavailable. Please try again later.", "error");
-    } finally {
-      setResumeLoading(false);
-    }
-  }, [resumeLoading, toast]);
+    trackResumeDownload();
+    window.open(PERSONAL.resumeDownload, "_blank", "noopener,noreferrer");
+  }, []);
 
   return (
     <>
@@ -216,11 +204,7 @@ export function CommandMenu() {
               onSelect={handleResumeDownload}
               className="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-[hsl(var(--accent))] data-[selected=true]:bg-[hsl(var(--accent))]"
             >
-              {resumeLoading ? (
-                <Loader2 className="h-4 w-4 text-[hsl(var(--muted-foreground))] animate-spin" />
-              ) : (
-                <FileText className="h-4 w-4 text-[hsl(var(--muted-foreground))]" />
-              )}
+              <FileText className="h-4 w-4 text-[hsl(var(--muted-foreground))]" />
               Download Resume
             </Command.Item>
           </Command.Group>

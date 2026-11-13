@@ -12,6 +12,7 @@ import { TechStack } from "@/components/sections/tech-stack";
 import { Projects } from "@/components/sections/projects";
 import { Engineering } from "@/components/sections/engineering";
 import { Experience } from "@/components/sections/experience";
+import { Certifications } from "@/components/sections/certifications";
 import { Timeline } from "@/components/sections/timeline";
 import { Learning } from "@/components/sections/learning";
 import { Contact } from "@/components/sections/contact";
@@ -36,6 +37,7 @@ export default function Home() {
         <Projects />
         <Engineering />
         <Experience />
+        <Certifications />
         <Timeline />
         <Learning />
         <Contact />

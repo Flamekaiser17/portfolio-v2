@@ -9,6 +9,7 @@ export interface Project {
   futureImprovements: string;
   architecturePattern: string;
   stack: string[];
+  resumeHighlights?: string[];
   challenges: string[];
   decisions: string[];
   github?: string;

@@ -7,6 +7,38 @@ import type {
   EngineeringInterest,
   NavItem,
 } from "@/types";
+import generatedPortfolio from "./generated-portfolio.json";
+
+interface GeneratedProject {
+  title: string;
+  slug: string;
+  description: string;
+  stack: string[];
+  highlights: string[];
+  repository: {
+    name: string;
+    url: string;
+    description: string | null;
+    language: string | null;
+    topics: string[];
+    stars: number;
+    readmeSummary: string | null;
+  } | null;
+}
+
+interface GeneratedPortfolio {
+  skills: { category: string; items: string[] }[];
+  experience: {
+    role: string;
+    organization: string;
+    description: string;
+    type: string;
+  }[];
+  projects: GeneratedProject[];
+  certifications: string[];
+}
+
+const portfolioData: GeneratedPortfolio = generatedPortfolio;
 
 // ─── Navigation ──────────────────────────────────────────────
 export const NAV_ITEMS: NavItem[] = [
@@ -16,6 +48,9 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Engineering", href: "#engineering" },
   { label: "Experience", href: "#experience" },
   { label: "Timeline", href: "#timeline" },
+  ...(portfolioData.certifications.length
+    ? [{ label: "Certifications", href: "#certifications" }]
+    : []),
   { label: "Contact", href: "#contact" },
 ];
 
@@ -33,7 +68,10 @@ export const PERSONAL = {
   github: "https://github.com/Flamekaiser17",
   linkedin: "https://www.linkedin.com/in/shivansh-rajput-03b65928a/",
   leetcode: "https://leetcode.com/u/rajshivansh/",
-  resume: "/resume.pdf",
+  resumePreview:
+    "https://drive.google.com/file/d/15sQ286lUjxm3-0mIaG9f0yezuBBDz367/view?usp=sharing",
+  resumeDownload:
+    "https://drive.google.com/uc?export=download&id=15sQ286lUjxm3-0mIaG9f0yezuBBDz367",
 };
 
 // ─── About ───────────────────────────────────────────────────
@@ -54,7 +92,7 @@ export const ABOUT_FOCUS = [
 ];
 
 // ─── Tech Stack ──────────────────────────────────────────────
-export const TECH_STACK: TechCategory[] = [
+const STATIC_TECH_STACK: TechCategory[] = [
   {
     category: "Languages",
     description: "Core languages I think and build in",
@@ -133,8 +171,28 @@ export const TECH_STACK: TechCategory[] = [
   },
 ];
 
+export const TECH_STACK: TechCategory[] = portfolioData.skills.length
+  ? portfolioData.skills.map(({ category, items }) => {
+      const staticCategory = STATIC_TECH_STACK.find(
+        (item) => item.category.toLowerCase() === category.toLowerCase(),
+      );
+      return {
+        category,
+        description:
+          staticCategory?.description ?? "Technologies listed in my resume",
+        items: items.map((name) => ({
+          name,
+          description:
+            staticCategory?.items.find(
+              (item) => item.name.toLowerCase() === name.toLowerCase(),
+            )?.description ?? "Listed in my resume",
+        })),
+      };
+    })
+  : STATIC_TECH_STACK;
+
 // ─── Projects ────────────────────────────────────────────────
-export const PROJECTS: Project[] = [
+const STATIC_PROJECTS: Project[] = [
   {
     title: "VidCore",
     slug: "vidcore",
@@ -277,6 +335,59 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+export const PROJECTS: Project[] = portfolioData.projects.length
+  ? portfolioData.projects.map((project) => {
+      const existing = STATIC_PROJECTS.find(
+        (item) => item.slug === project.slug,
+      );
+      const repository = project.repository;
+      const repositoryStack = [
+        ...(repository?.language ? [repository.language] : []),
+        ...(repository?.topics ?? []),
+      ];
+      const stats = (existing?.stats ?? []).filter(
+        (stat) => stat.label !== "GitHub stars",
+      );
+      if (repository) {
+        stats.push({
+          label: "GitHub stars",
+          value: String(repository.stars),
+        });
+      }
+
+      return {
+        ...existing,
+        title: project.title,
+        slug: project.slug,
+        description:
+          repository?.readmeSummary ||
+          repository?.description ||
+          project.description,
+        longDescription:
+          existing?.longDescription ?? project.description,
+        problemStatement: existing?.problemStatement ?? "",
+        architecture: existing?.architecture ?? "",
+        architecturePattern: existing?.architecturePattern ?? "",
+        scalability: existing?.scalability ?? "",
+        futureImprovements: existing?.futureImprovements ?? "",
+        stack: Array.from(
+          new Set([...project.stack, ...repositoryStack]),
+        ),
+        resumeHighlights: project.highlights,
+        challenges: existing?.challenges ?? [],
+        decisions: existing?.decisions ?? [],
+        github: repository?.url ?? existing?.github,
+        demo: existing?.demo,
+        caseStudy: existing?.caseStudy,
+        featured: true,
+        database: existing?.database,
+        apiCount: existing?.apiCount,
+        repositorySize: existing?.repositorySize,
+        stats,
+      };
+    })
+  : STATIC_PROJECTS;
+
 // ─── Engineering Interests ───────────────────────────────────
 export const ENGINEERING_INTERESTS: EngineeringInterest[] = [
   {
@@ -318,7 +429,7 @@ export const ENGINEERING_INTERESTS: EngineeringInterest[] = [
 ];
 
 // ─── Experience ──────────────────────────────────────────────
-export const EXPERIENCE: ExperienceEntry[] = [
+const STATIC_EXPERIENCE: ExperienceEntry[] = [
   {
     role: "Technical Member",
     organization: "CRISPR Technical Club",
@@ -334,6 +445,17 @@ export const EXPERIENCE: ExperienceEntry[] = [
     type: "leadership",
   },
 ];
+
+export const EXPERIENCE: ExperienceEntry[] = portfolioData.experience.length
+  ? portfolioData.experience.map((entry) => {
+      if (entry.type !== "technical" && entry.type !== "leadership") {
+        throw new Error(`Unknown experience type in generated data: ${entry.type}`);
+      }
+      return { ...entry, type: entry.type };
+    })
+  : STATIC_EXPERIENCE;
+
+export const CERTIFICATIONS = portfolioData.certifications;
 
 // ─── Timeline ────────────────────────────────────────────────
 export const TIMELINE: TimelineEntry[] = [

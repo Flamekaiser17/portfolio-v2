@@ -1,0 +1,175 @@
+{
+  "resumeSha256": "bc0b1b3ac227885f129c7894b0a98617512c37876859e772a21edadcf22cc92b",
+  "skills": [
+    {
+      "category": "Languages",
+      "items": [
+        "JavaScript",
+        "Python",
+        "TypeScript",
+        "C++"
+      ]
+    },
+    {
+      "category": "Backend",
+      "items": [
+        "Node.js",
+        "Express.js",
+        "REST APIs (OpenAPI/Swagger)",
+        "WebSockets (Socket.io)",
+        "BullMQ",
+        "JWT"
+      ]
+    },
+    {
+      "category": "Databases & Caching",
+      "items": [
+        "PostgreSQL (Prisma, Supabase)",
+        "MongoDB",
+        "Redis",
+        "SQL"
+      ]
+    },
+    {
+      "category": "AI / LLM",
+      "items": [
+        "RAG",
+        "LangChain",
+        "Groq API (Whisper, Llama 3)",
+        "OpenAI API",
+        "ONNX embeddings",
+        "FFmpeg"
+      ]
+    },
+    {
+      "category": "Frontend",
+      "items": [
+        "React.js",
+        "Vite",
+        "HTML",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "category": "Developer Tools",
+      "items": [
+        "Git",
+        "Docker",
+        "GitHub Actions (CI/CD)",
+        "Kubernetes",
+        "Linux",
+        "Postman",
+        "VS Code"
+      ]
+    },
+    {
+      "category": "Cloud",
+      "items": [
+        "AWS EC2",
+        "AWS S3"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "organization": "CRISPR - The Technical Club of IIITN",
+      "role": "Junior Developer",
+      "description": "Engineered backend features and automation scripts for club projects using Python and C++, prototyping scalable internal tools.",
+      "type": "technical"
+    },
+    {
+      "organization": "ORATOR - The Public Speaking Club of IIITN",
+      "role": "Event Management Lead",
+      "description": "Led a team of 5 to organize 4+ workshops for 100+ students, increasing participation by 25%.",
+      "type": "leadership"
+    }
+  ],
+  "projects": [
+    {
+      "title": "VidCore",
+      "slug": "vidcore",
+      "description": "Video RAG Backend",
+      "stack": [
+        "Node.js",
+        "MongoDB",
+        "Redis",
+        "BullMQ",
+        "FFmpeg",
+        "LangChain"
+      ],
+      "highlights": [
+        "Built an async ingestion pipeline (BullMQ, FFmpeg, Groq Whisper) with idempotent upserts so retries never duplicate data; embeds transcripts locally with ONNX MiniLM (384-d) at ∼22 ms/chunk, with no embedding API cost.",
+        "Built RAG Q&A with timestamp citations: top-4 cosine retrieval runs in 14 ms end-to-end (0.2 ms search, rest is query embedding) and shrinks the prompt ∼93% versus sending the full transcript (40-min video, 60 chunks).",
+        "Added multi-turn memory (Redis, 10-message window), context-aware response caching, and SSE streaming with AbortController cancellation; LLM calls use jittered exponential-backoff retries.",
+        "Built the core platform with 41 REST APIs across 9 modules, JWT (access + refresh) auth with HTTP-only cookies, bcrypt and rate limiting; GitHub Actions CI runs lint and integration checks against MongoDB and Redis on every commit."
+      ],
+      "repository": {
+        "name": "VidCore-",
+        "url": "https://github.com/Flamekaiser17/VidCore-",
+        "description": "Backend System for Video Streaming Platforms ",
+        "language": "JavaScript",
+        "topics": [],
+        "stars": 0,
+        "readmeSummary": "VidVore is a production-grade, distributed backend infrastructure engineered for large-scale video platforms. It features an asynchronous media ingestion & transcoding pipeline, multi-bitrate HLS streaming, and an enterprise-grade Video Intelligence RAG Pipeline with local ONNX vector embeddings, distributed Redis conversational memory, and real-time Server-Sent Events (SSE) token streaming."
+      }
+    },
+    {
+      "title": "TrackHive",
+      "slug": "trackhive",
+      "description": "Real-Time Fleet Dispatch Engine",
+      "stack": [
+        "Node.js",
+        "PostgreSQL (Prisma)",
+        "Redis",
+        "BullMQ",
+        "Socket.IO",
+        "React",
+        "Docker"
+      ],
+      "highlights": [
+        "Built a real-time dispatch engine that stores live agent GPS in Redis GEO instead of writing every ping to PostgreSQL, and assigns each new order to the nearest non-fatigued agent using Haversine distance.",
+        "Prevented double-assignment of the same agent under concurrent orders using atomic Redis locks.",
+        "Offloaded speed-spike (over 100 km/h) and driver-fatigue detection to a BullMQ background worker, so the event loop and Socket.IO telemetry stream are never blocked.",
+        "Load-tested with Autocannon; added Redis read-through caching, pagination and composite PostgreSQL indexes, cutting average latency of GET /api/orders from 2.6 s to 7.7 ms."
+      ],
+      "repository": {
+        "name": "TrackHive",
+        "url": "https://github.com/Flamekaiser17/TrackHive",
+        "description": "TrackHive — A real-time delivery orchestration system built with Django, Redis, WebSockets, and Celery, featuring intelligent agent assignment, anomaly detection, and live tracking dashboard.",
+        "language": "JavaScript",
+        "topics": [],
+        "stars": 0,
+        "readmeSummary": "TrackHive is a production-grade, event-driven orchestration platform engineered for high-throughput logistics and real-time asset tracking. Built on a distributed micro-services architecture, it manages the critical lifecycle of delivery operations—from intelligent agent assignment to sub-second telemetry synchronization and automated anomaly detection."
+      }
+    },
+    {
+      "title": "ScaleCart",
+      "slug": "scalecart",
+      "description": "Scalable E-Commerce Platform",
+      "stack": [
+        "React.js",
+        "Node.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma",
+        "Razorpay"
+      ],
+      "highlights": [
+        "Shipped a full-stack e-commerce platform end to end — from database schema to React.js frontend — using Node.js and TypeScript, integrating Razorpay with server-side price enforcement to eliminate client-side manipulation.",
+        "Built Natural-language query parsing using PostgreSQL tsvector/ts rank with regex-based price parsing, converting queries like “laptops under 50000” into structured Prisma filters without additional infrastructure overhead.",
+        "Designed a 12-table normalized PostgreSQL schema with Prisma ORM, implementing cascading deletes, referential integrity, and atomic transactions for concurrent checkout consistency.",
+        "Built a responsive React.js frontend with Context API for cart and wishlist state, consuming 18 type-safe REST APIs across 9 TypeScript backend modules, deployed on Vercel."
+      ],
+      "repository": {
+        "name": "scalecart",
+        "url": "https://github.com/Flamekaiser17/scalecart",
+        "description": "Flipkart-style full-stack e-commerce application built using React and Node.js.  Implements core features like product listing, product details, cart management, and order placement with a clean and scalable architecture.  Designed with a strong focus on system design, modular code, and real-world backend workflows.",
+        "language": "JavaScript",
+        "topics": [],
+        "stars": 0,
+        "readmeSummary": "ScaleCart A Production-Grade E-Commerce Platform · Flipkart-Inspired Architecture"
+      }
+    }
+  ],
+  "certifications": []
+}

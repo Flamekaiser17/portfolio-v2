@@ -17,7 +17,7 @@ export function Experience() {
       <div className="mx-auto max-w-5xl px-6">
         <SectionHeading
           title="Experience"
-          subtitle="Leadership and community involvement"
+          subtitle="Roles and contributions"
         />
 
         <motion.div

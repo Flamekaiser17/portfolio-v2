@@ -51,6 +51,27 @@ npx vercel
 
 Or connect your GitHub repository to Vercel for automatic deployments.
 
+## Automatic Resume and Project Sync
+
+The `Sync resume and GitHub portfolio` GitHub Actions workflow checks the
+public Google Drive resume and matching public GitHub repositories hourly.
+It updates the generated portfolio data for skills, experience, projects,
+project README summaries, repository languages/stars, and certifications
+listed in the resume. Details missing from the resume or README are preserved
+from the existing project entries.
+
+Replace the PDF in Google Drive using **Manage versions** so its existing file
+link stays the same. The workflow can also be started manually from the
+repository's **Actions** tab. It commits generated changes only when the
+source data changes.
+
+For reliable Vercel deployment after an automated data update, create a
+Deploy Hook in the Vercel project settings and save its URL as the GitHub
+Actions repository secret `VERCEL_DEPLOY_HOOK`. Ensure GitHub Actions has
+read/write repository contents permission. The workflow calls the hook after
+it commits an update. Without the secret, deployments depend on the
+repository's existing Git integration behavior.
+
 ## Project Structure
 
 ```
