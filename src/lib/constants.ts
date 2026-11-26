@@ -68,10 +68,8 @@ export const PERSONAL = {
   github: "https://github.com/Flamekaiser17",
   linkedin: "https://www.linkedin.com/in/shivansh-rajput-03b65928a/",
   leetcode: "https://leetcode.com/u/rajshivansh/",
-  resumePreview:
-    "https://drive.google.com/file/d/15sQ286lUjxm3-0mIaG9f0yezuBBDz367/view?usp=sharing",
-  resumeDownload:
-    "https://drive.google.com/uc?export=download&id=15sQ286lUjxm3-0mIaG9f0yezuBBDz367",
+  resumePreview: "/resume.pdf",
+  resumeDownload: "/resume.pdf",
 };
 
 // ─── About ───────────────────────────────────────────────────
@@ -198,44 +196,49 @@ const STATIC_PROJECTS: Project[] = [
     slug: "vidcore",
     description: "Production-grade YouTube-inspired backend platform",
     longDescription:
-      "A comprehensive video platform backend built with Node.js and Express 5, featuring user authentication, video upload pipelines via Cloudinary, subscription management, and paginated content feeds. Designed with a clean MVC architecture and enterprise-grade error handling patterns.",
+      "A production-grade distributed video platform backend built with Node.js and Express, featuring an async BullMQ + FFmpeg transcoding pipeline, ONNX local vector embeddings, Groq Whisper transcription, and a RAG Q&A engine with SSE streaming and Redis conversational memory.",
     problemStatement:
-      "Building a scalable video platform backend that handles large file uploads, complex user subscription models, and paginated feeds without blocking the Node.js event loop or degrading API response times under concurrent load.",
-    architecture: "MVC with middleware pipeline, async error wrappers, and layered service architecture. MongoDB with Mongoose for flexible document storage. Cloudinary integration for media asset management with Multer handling multipart uploads.",
-    architecturePattern: "MVC + Middleware Pipeline",
+      "Building a scalable video platform backend that handles large file uploads, async transcoding, and AI-powered video Q&A without blocking the Node.js event loop or degrading API response times under concurrent load.",
+    architecture: "Event-driven architecture with BullMQ worker queues for async FFmpeg transcoding and Groq Whisper transcription. ONNX MiniLM embeddings (384-d) stored locally — no embedding API cost. Redis manages conversational memory and response caching. SSE streaming delivers real-time LLM token output to clients.",
+    architecturePattern: "Event-Driven + Worker Queue + RAG Pipeline",
     scalability:
-      "Stateless API design enables horizontal scaling behind load balancers. Cloudinary CDN offloads video delivery. MongoDB aggregation pipelines handle complex feed queries without N+1 problems. Async upload pipeline prevents event loop blocking.",
+      "BullMQ workers scale horizontally for CPU-bound transcoding and embedding jobs. Redis read-through caching and response deduplication reduce LLM API calls. Stateless Express API scales behind load balancers. ONNX local inference at ~22 ms/chunk eliminates external embedding latency.",
     futureImprovements:
-      "Implement video transcoding queue with Bull/Redis for format normalization. Add WebSocket-based real-time notifications for subscription events. Introduce rate limiting per user tier and API key-based access for third-party integrations.",
+      "Add multi-resolution HLS output via FFmpeg. Introduce WebSocket-based real-time transcription progress updates. Build admin dashboard with job queue monitoring. Add webhook callbacks for transcoding completion events.",
     stack: [
       "Node.js",
-      "Express 5",
+      "Express",
       "MongoDB",
       "Mongoose",
-      "Cloudinary",
+      "BullMQ",
+      "Redis",
+      "FFmpeg",
+      "ONNX",
+      "Groq Whisper",
+      "LangChain",
+      "SSE",
       "JWT",
-      "Multer",
       "bcrypt",
     ],
     challenges: [
-      "Designing a scalable video upload pipeline that handles large files without blocking the event loop",
-      "Implementing a dual-token authentication strategy with HTTP-only cookies for security",
+      "Building an idempotent BullMQ ingestion pipeline so retries never duplicate transcription or embedding data",
+      "Implementing a dual-token authentication strategy with HTTP-only cookies and rate limiting for security",
       "Building paginated feeds with Mongoose aggregation pipelines for complex content queries",
     ],
     decisions: [
       "Chose MongoDB for flexible schema evolution as video metadata requirements change",
-      "Used Cloudinary over S3 for built-in video transcoding and CDN delivery",
-      "Implemented custom async handler wrapper to eliminate repetitive try-catch blocks",
+      "Used FFmpeg + BullMQ async transcoding pipeline over managed services to keep processing in-process and eliminate per-minute transcoding fees",
+      "Embedded transcripts locally with ONNX MiniLM at ~22 ms/chunk — zero embedding API cost versus hosted models",
     ],
-    github: "https://github.com/Flamekaiser17/backend_project",
+    github: "https://github.com/Flamekaiser17/VidCore-",
     featured: true,
     database: "MongoDB",
     apiCount: "41",
     repositorySize: "~3.5K LoC",
     stats: [
       { label: "REST APIs", value: "41" },
-      { label: "Modules", value: "9" },
-      { label: "RDBMS Load Reduction", value: "60%" }
+      { label: "RAG Latency", value: "14 ms" },
+      { label: "Prompt Shrink", value: "93%" }
     ]
   },
   {
@@ -291,46 +294,46 @@ const STATIC_PROJECTS: Project[] = [
     slug: "trackhive",
     description: "Real-time Fleet Dispatch & Telemetry Platform",
     longDescription:
-      "An event-driven logistics orchestration platform for high-throughput delivery operations. Features sub-second WebSocket telemetry streaming, distributed Celery workers for async job processing, Redis GEO primitives for proximity-based agent assignment, and automated anomaly detection with rolling-window analysis.",
+      "An event-driven logistics orchestration platform for high-throughput delivery operations. Features sub-second Socket.IO telemetry streaming, BullMQ workers for async anomaly detection, Redis GEO primitives for proximity-based agent assignment, and read-through caching that cuts API latency from 2.6 s to 7.7 ms.",
     problemStatement:
       "Fleet management systems require sub-second telemetry propagation for real-time tracking, but traditional polling-based architectures introduce unacceptable latency at scale. This project solves live vehicle tracking, proximity-based dispatch, and automated anomaly detection with event-driven patterns.",
-    architecture: "Asynchronous message-driven architecture with Django Channels for WebSocket handling via Daphne ASGI. Redis serves triple duty as pub/sub broker, geospatial index, and distributed lock store. Celery workers handle computationally expensive operations outside the request cycle.",
-    architecturePattern: "Event-Driven + CQRS + Worker Queue",
+    architecture: "Event-driven architecture with Node.js + Express API layer and Socket.IO for real-time WebSocket telemetry streaming. Redis serves triple duty as pub/sub broker, geospatial index, and distributed lock store. BullMQ workers handle computationally expensive anomaly detection outside the event loop. PostgreSQL with Prisma and composite indexes for order persistence.",
+    architecturePattern: "Event-Driven + Worker Queue + Cache-Aside",
     scalability:
-      "Redis Pub/Sub enables fan-out to unlimited WebSocket consumers. Celery workers scale horizontally for CPU-bound anomaly detection. Redis GEO provides O(log N) proximity queries without PostGIS overhead. Daphne ASGI handles thousands of concurrent WebSocket connections.",
+      "Redis Pub/Sub enables fan-out to unlimited Socket.IO consumers. BullMQ workers scale horizontally for CPU-bound anomaly detection. Redis GEO provides O(log N) proximity queries without PostGIS overhead. Read-through Redis caching + composite PostgreSQL indexes reduced GET /api/orders from 2.6 s to 7.7 ms (P95).",
     futureImprovements:
       "Add Kafka for durable event streaming and replay capability. Implement ML-based route optimization using historical delivery data. Build driver mobile app with offline-first architecture. Add multi-tenant support for fleet management SaaS deployment.",
     stack: [
-      "Python 3.11",
-      "Django 4.2",
-      "Django REST Framework",
-      "Django Channels",
-      "Celery 5.3",
-      "PostgreSQL 15",
-      "Redis 7",
+      "Node.js",
+      "Express",
+      "Socket.IO",
+      "BullMQ",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
       "Docker",
-      "Daphne ASGI",
+      "React",
     ],
     challenges: [
-      "Achieving sub-second telemetry propagation by streaming driver positions through Redis Pub/Sub instead of polling the database",
-      "Implementing distributed Redis mutex locks to prevent race conditions during concurrent order assignments",
-      "Building automated anomaly detection workers that analyze speed anomalies, stale agents, and route deviations in real-time",
+      "Achieving sub-second telemetry propagation by streaming driver positions through Socket.IO + Redis Pub/Sub instead of polling the database",
+      "Implementing atomic Redis mutex locks to prevent race conditions during concurrent order assignments",
+      "Reducing GET /api/orders P95 latency from 2.6 s to 7.7 ms with Redis read-through caching and composite PostgreSQL indexes",
     ],
     decisions: [
+      "Chose Node.js + Socket.IO over Django Channels/Daphne for a unified JavaScript event loop and native BullMQ integration",
       "Used Redis GEO primitives for O(log N) proximity searches instead of PostGIS to keep the stack unified",
-      "Offloaded ETA recalculations to Celery workers to prevent blocking the ASGI event loop",
-      "Implemented structured JSON logging (ELK-compatible) for full task lifecycle observability",
+      "Offloaded speed-spike and driver-fatigue detection to BullMQ workers so the Socket.IO telemetry stream is never blocked",
     ],
     github: "https://github.com/Flamekaiser17/TrackHive",
     demo: "https://trackhive-frontend.onrender.com",
     featured: true,
-    database: "PostgreSQL 15",
+    database: "PostgreSQL",
     apiCount: "25+",
     repositorySize: "~6K LoC",
     stats: [
       { label: "Simulated Agents", value: "50+" },
-      { label: "Telemetry latency", value: "<1s" },
-      { label: "GEO Search Complexity", value: "O(log N)" }
+      { label: "P95 Latency", value: "7.7 ms" },
+      { label: "Cache Speedup", value: "337x" }
     ]
   },
 ];
@@ -345,15 +348,8 @@ export const PROJECTS: Project[] = portfolioData.projects.length
         ...(repository?.language ? [repository.language] : []),
         ...(repository?.topics ?? []),
       ];
-      const stats = (existing?.stats ?? []).filter(
-        (stat) => stat.label !== "GitHub stars",
-      );
-      if (repository) {
-        stats.push({
-          label: "GitHub stars",
-          value: String(repository.stars),
-        });
-      }
+      // Use static stats only — never append GitHub stars (shows "0" for private/new repos)
+      const stats = existing?.stats ?? [];
 
       return {
         ...existing,

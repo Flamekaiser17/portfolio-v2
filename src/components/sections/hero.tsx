@@ -15,7 +15,14 @@ export function Hero() {
   const handleResume = (action: ResumeAction) => {
     if (action === "download") {
       trackResumeDownload();
-      window.open(PERSONAL.resumeDownload, "_blank", "noopener,noreferrer");
+      // Force download via anchor element so browser triggers save dialog
+      const a = document.createElement("a");
+      a.href = PERSONAL.resumeDownload;
+      a.download = "SHIVANSH_RESUME.pdf";
+      a.rel = "noopener noreferrer";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
       toast("Resume download started!");
       return;
     }
