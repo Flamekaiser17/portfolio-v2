@@ -110,7 +110,7 @@
         "language": "JavaScript",
         "topics": [],
         "stars": 0,
-        "readmeSummary": "VidCore is a production-grade, distributed backend infrastructure engineered for large-scale video platforms. It features an asynchronous media ingestion & transcoding pipeline (FFmpeg + BullMQ), multi-bitrate HLS streaming, and an enterprise-grade Video Intelligence RAG Pipeline with local ONNX vector embeddings, distributed Redis conversational memory, and real-time Server-Sent Events (SSE) token streaming."
+        "readmeSummary": "VidVore is a production-grade, distributed backend infrastructure engineered for large-scale video platforms. It features an asynchronous media ingestion & transcoding pipeline, multi-bitrate HLS streaming, and an enterprise-grade Video Intelligence RAG Pipeline with local ONNX vector embeddings, distributed Redis conversational memory, and real-time Server-Sent Events (SSE) token streaming."
       }
     },
     {
