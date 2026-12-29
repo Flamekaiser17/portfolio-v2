@@ -33,9 +33,9 @@ export function Experience() {
               <motion.div
                 key={exp.organization}
                 variants={staggerItem}
-                className="card-hover rounded-xl border p-6"
+                className="card-hover rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6"
               >
-                <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-[hsl(var(--muted))]">
+                <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg border border-[hsl(var(--border)/0.7)] bg-[hsl(var(--muted))]">
                   <Icon className="h-4 w-4 text-[hsl(var(--muted-foreground))]" />
                 </div>
                 <h3 className="text-base font-semibold">{exp.role}</h3>

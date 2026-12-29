@@ -2,8 +2,10 @@ export interface Project {
   title: string;
   slug: string;
   description: string;
+  shortSummary?: string;
   longDescription: string;
   architecture: string;
+  architectureFlow?: string[];
   problemStatement: string;
   scalability: string;
   futureImprovements: string;

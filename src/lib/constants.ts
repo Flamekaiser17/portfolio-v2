@@ -74,10 +74,8 @@ export const PERSONAL = {
 
 // ─── About ───────────────────────────────────────────────────
 export const ABOUT_TEXT = [
-  "I'm a backend-focused engineer who builds systems that need to work under pressure. My approach to software is shaped by an interest in how distributed systems fail, how databases behave at scale, and how to design APIs that other developers actually want to use.",
-  "Most of my work lives on the backend — designing schemas, building transactional pipelines, implementing caching strategies, and wiring up real-time systems with WebSockets and message queues. I care about the details: race conditions, data integrity, and clean error handling.",
-  "I study at IIIT Nagpur, where I've been building production-grade projects that go beyond coursework. From a full e-commerce platform with atomic checkout to a real-time fleet tracking engine with anomaly detection — I focus on engineering that solves real problems.",
-  "Right now, I'm deepening my understanding of system design, distributed architectures, and AI engineering. I believe great software comes from first-principles thinking, not framework chasing.",
+  "I'm a final-year ECE (IoT) student at IIIT Nagpur focused on backend architecture, distributed systems, and applied AI. Most of my work lives under the hood — relational schemas, Redis caching and locks, real-time WebSocket telemetry, and async worker queues designed to stay predictable under concurrent load.",
+  "From cutting fleet dispatch API latency from 2.6 s to 7.7 ms to building local ONNX-powered video RAG pipelines with SSE streaming, I care about measurable reliability, clean API boundaries, and first-principles engineering over framework hype.",
 ];
 
 export const ABOUT_FOCUS = [
@@ -119,10 +117,10 @@ const STATIC_TECH_STACK: TechCategory[] = [
     items: [
       { name: "Node.js", description: "Event-driven runtime for scalable network applications" },
       { name: "Express", description: "RESTful API design with middleware architecture" },
-      { name: "Django", description: "Enterprise-grade Python framework with built-in ORM" },
-      { name: "Django REST Framework", description: "Serialization, authentication, and API tooling" },
+      { name: "Socket.IO", description: "Low-latency bidirectional WebSocket communication" },
+      { name: "BullMQ", description: "Redis-backed distributed job queues and async workers" },
+      { name: "JWT", description: "Dual-token access & refresh auth with HTTP-only cookies" },
       { name: "FastAPI", description: "High-performance async Python APIs with auto-documentation" },
-      { name: "Celery", description: "Distributed task queue for async job processing" },
     ],
   },
   {
@@ -195,11 +193,14 @@ const STATIC_PROJECTS: Project[] = [
     title: "VidCore",
     slug: "vidcore",
     description: "Production-grade YouTube-inspired backend platform",
+    shortSummary:
+      "Async video ingestion & RAG Q&A backend with local ONNX embeddings and SSE streaming.",
     longDescription:
       "A production-grade distributed video platform backend built with Node.js and Express, featuring an async BullMQ + FFmpeg transcoding pipeline, ONNX local vector embeddings, Groq Whisper transcription, and a RAG Q&A engine with SSE streaming and Redis conversational memory.",
     problemStatement:
       "Building a scalable video platform backend that handles large file uploads, async transcoding, and AI-powered video Q&A without blocking the Node.js event loop or degrading API response times under concurrent load.",
     architecture: "Event-driven architecture with BullMQ worker queues for async FFmpeg transcoding and Groq Whisper transcription. ONNX MiniLM embeddings (384-d) stored locally — no embedding API cost. Redis manages conversational memory and response caching. SSE streaming delivers real-time LLM token output to clients.",
+    architectureFlow: ["Upload", "BullMQ / FFmpeg", "ONNX MiniLM", "Redis / RAG SSE"],
     architecturePattern: "Event-Driven + Worker Queue + RAG Pipeline",
     scalability:
       "BullMQ workers scale horizontally for CPU-bound transcoding and embedding jobs. Redis read-through caching and response deduplication reduce LLM API calls. Stateless Express API scales behind load balancers. ONNX local inference at ~22 ms/chunk eliminates external embedding latency.",
@@ -208,15 +209,15 @@ const STATIC_PROJECTS: Project[] = [
     stack: [
       "Node.js",
       "Express",
-      "MongoDB",
-      "Mongoose",
       "BullMQ",
-      "Redis",
       "FFmpeg",
       "ONNX",
       "Groq Whisper",
-      "LangChain",
       "SSE",
+      "MongoDB",
+      "Redis",
+      "LangChain",
+      "Mongoose",
       "JWT",
       "bcrypt",
     ],
@@ -245,11 +246,14 @@ const STATIC_PROJECTS: Project[] = [
     title: "ScaleCart",
     slug: "scalecart",
     description: "Scalable Full-Stack E-Commerce Platform",
+    shortSummary:
+      "Full-stack e-commerce platform with atomic ACID checkout, Redis caching & NLP search.",
     longDescription:
       "A production-grade e-commerce application with a 12-table normalized PostgreSQL schema, ACID-compliant transactional checkout, Redis cache-aside pattern, NLP-powered search with full-text indexing, and real-time PDF invoice generation with email delivery. Built to handle concurrent purchases without data corruption.",
     problemStatement:
       "E-commerce platforms face critical data integrity challenges during concurrent checkout operations. When multiple users attempt to purchase the last available unit simultaneously, naive implementations corrupt inventory state. This project solves atomic checkout, secure payment validation, and natural language product discovery.",
     architecture: "Layered backend architecture with Express controllers, Prisma ORM for type-safe database access, and Redis cache-aside pattern. React 19 frontend with context-based state management. Atomic checkout transactions prevent race conditions on concurrent purchases.",
+    architectureFlow: ["React UI", "Express API", "Redis Cache", "PostgreSQL"],
     architecturePattern: "Layered + Cache-Aside + ACID Transactions",
     scalability:
       "Redis cache-aside reduces PostgreSQL read load by 60%. Prisma connection pooling handles concurrent checkouts. Stateless Express API scales horizontally. CDN-served React frontend with code splitting for fast initial loads.",
@@ -293,11 +297,14 @@ const STATIC_PROJECTS: Project[] = [
     title: "TrackHive",
     slug: "trackhive",
     description: "Real-time Fleet Dispatch & Telemetry Platform",
+    shortSummary:
+      "Event-driven fleet dispatch & telemetry engine with Redis GEO and atomic locks.",
     longDescription:
       "An event-driven logistics orchestration platform for high-throughput delivery operations. Features sub-second Socket.IO telemetry streaming, BullMQ workers for async anomaly detection, Redis GEO primitives for proximity-based agent assignment, and read-through caching that cuts API latency from 2.6 s to 7.7 ms.",
     problemStatement:
       "Fleet management systems require sub-second telemetry propagation for real-time tracking, but traditional polling-based architectures introduce unacceptable latency at scale. This project solves live vehicle tracking, proximity-based dispatch, and automated anomaly detection with event-driven patterns.",
     architecture: "Event-driven architecture with Node.js + Express API layer and Socket.IO for real-time WebSocket telemetry streaming. Redis serves triple duty as pub/sub broker, geospatial index, and distributed lock store. BullMQ workers handle computationally expensive anomaly detection outside the event loop. PostgreSQL with Prisma and composite indexes for order persistence.",
+    architectureFlow: ["GPS Ping", "Redis GEO", "BullMQ Worker", "PostgreSQL"],
     architecturePattern: "Event-Driven + Worker Queue + Cache-Aside",
     scalability:
       "Redis Pub/Sub enables fan-out to unlimited Socket.IO consumers. BullMQ workers scale horizontally for CPU-bound anomaly detection. Redis GEO provides O(log N) proximity queries without PostGIS overhead. Read-through Redis caching + composite PostgreSQL indexes reduced GET /api/orders from 2.6 s to 7.7 ms (P95).",
@@ -308,9 +315,9 @@ const STATIC_PROJECTS: Project[] = [
       "Express",
       "Socket.IO",
       "BullMQ",
+      "Redis",
       "PostgreSQL",
       "Prisma",
-      "Redis",
       "Docker",
       "React",
     ],
@@ -320,7 +327,7 @@ const STATIC_PROJECTS: Project[] = [
       "Reducing GET /api/orders P95 latency from 2.6 s to 7.7 ms with Redis read-through caching and composite PostgreSQL indexes",
     ],
     decisions: [
-      "Chose Node.js + Socket.IO over Django Channels/Daphne for a unified JavaScript event loop and native BullMQ integration",
+      "Chose Node.js + Socket.IO for a unified JavaScript event loop and native BullMQ integration",
       "Used Redis GEO primitives for O(log N) proximity searches instead of PostGIS to keep the stack unified",
       "Offloaded speed-spike and driver-fatigue detection to BullMQ workers so the Socket.IO telemetry stream is never blocked",
     ],
@@ -332,11 +339,34 @@ const STATIC_PROJECTS: Project[] = [
     repositorySize: "~6K LoC",
     stats: [
       { label: "Simulated Agents", value: "50+" },
-      { label: "P95 Latency", value: "7.7 ms" },
+      { label: "Avg Latency", value: "7.7 ms" },
       { label: "Cache Speedup", value: "337x" }
     ]
   },
 ];
+
+function dedupeStack(items: string[]): string[] {
+  const seen = new Set<string>();
+  const result: string[] = [];
+
+  for (const raw of items) {
+    const item = raw.trim();
+    if (!item) continue;
+
+    const normalized = item
+      .toLowerCase()
+      .replace(/\.js$/i, "")
+      .replace(/\s+19$/i, "")
+      .replace(/\s*\([^)]*\)\s*/g, "")
+      .trim();
+
+    if (seen.has(normalized)) continue;
+    seen.add(normalized);
+    result.push(item);
+  }
+
+  return result;
+}
 
 export const PROJECTS: Project[] = portfolioData.projects.length
   ? portfolioData.projects.map((project) => {
@@ -355,6 +385,7 @@ export const PROJECTS: Project[] = portfolioData.projects.length
         ...existing,
         title: project.title,
         slug: project.slug,
+        shortSummary: existing?.shortSummary,
         description:
           repository?.readmeSummary ||
           repository?.description ||
@@ -363,12 +394,15 @@ export const PROJECTS: Project[] = portfolioData.projects.length
           existing?.longDescription ?? project.description,
         problemStatement: existing?.problemStatement ?? "",
         architecture: existing?.architecture ?? "",
+        architectureFlow: existing?.architectureFlow,
         architecturePattern: existing?.architecturePattern ?? "",
         scalability: existing?.scalability ?? "",
         futureImprovements: existing?.futureImprovements ?? "",
-        stack: Array.from(
-          new Set([...project.stack, ...repositoryStack]),
-        ),
+        stack: dedupeStack([
+          ...(existing?.stack ?? []),
+          ...project.stack,
+          ...repositoryStack,
+        ]),
         resumeHighlights: project.highlights,
         challenges: existing?.challenges ?? [],
         decisions: existing?.decisions ?? [],
@@ -527,9 +561,27 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
 ];
 
-// ─── Stats (real, not fabricated) ────────────────────────────
+// ─── Impact Metrics ──────────────────────────────────────────
 export const STATS = [
-  { label: "Projects Built", value: 4 },
-  { label: "Technologies", value: 30 },
-  { label: "Lines of Code", value: 25000 },
+  {
+    label: "Avg API Latency",
+    detail: "TrackHive",
+    value: 7.7,
+    decimals: 1,
+    suffix: "ms",
+  },
+  {
+    label: "Prompt Reduction",
+    detail: "VidCore",
+    value: 93,
+    decimals: 0,
+    suffix: "%",
+  },
+  {
+    label: "REST APIs Shipped",
+    detail: "Production",
+    value: 41,
+    decimals: 0,
+    suffix: "",
+  },
 ];

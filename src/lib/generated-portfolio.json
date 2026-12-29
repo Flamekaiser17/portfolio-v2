@@ -135,7 +135,7 @@
       "repository": {
         "name": "TrackHive",
         "url": "https://github.com/Flamekaiser17/TrackHive",
-        "description": "TrackHive — A real-time delivery orchestration system built with Django, Redis, WebSockets, and Celery, featuring intelligent agent assignment, anomaly detection, and live tracking dashboard.",
+        "description": "TrackHive — A real-time fleet dispatch & telemetry platform built with Node.js, Express, Socket.IO, BullMQ, Redis, and PostgreSQL.",
         "language": "JavaScript",
         "topics": [],
         "stars": 0,

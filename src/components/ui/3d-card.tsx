@@ -1,12 +1,8 @@
 "use client";
 
 import { type MouseEvent, type ReactNode, useCallback, useRef } from "react";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-} from "framer-motion";
+import { useReducedMotion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 interface CardContainerProps {
   containerClassName?: string;
@@ -32,11 +28,6 @@ export function CardContainer({
 }: CardContainerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
-  const rotateX = useMotionValue(0);
-  const rotateY = useMotionValue(0);
-  const springConfig = { stiffness: 140, damping: 20, mass: 0.6 };
-  const springRotateX = useSpring(rotateX, springConfig);
-  const springRotateY = useSpring(rotateY, springConfig);
 
   const handleMouseMove = useCallback(
     (event: MouseEvent<HTMLDivElement>) => {
@@ -46,60 +37,41 @@ export function CardContainer({
       const x = event.clientX - bounds.left;
       const y = event.clientY - bounds.top;
 
-      rotateX.set(((y - bounds.height / 2) / bounds.height) * -10);
-      rotateY.set(((x - bounds.width / 2) / bounds.width) * 10);
+      containerRef.current.style.setProperty("--spotlight-x", `${x}px`);
+      containerRef.current.style.setProperty("--spotlight-y", `${y}px`);
     },
-    [reduceMotion, rotateX, rotateY],
+    [reduceMotion],
   );
-
-  const handleMouseLeave = useCallback(() => {
-    rotateX.set(0);
-    rotateY.set(0);
-  }, [rotateX, rotateY]);
 
   return (
     <div
       ref={containerRef}
-      className={`[perspective:1000px] ${containerClassName ?? ""}`}
       onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      className={cn("group/spotlight relative rounded-xl", containerClassName)}
     >
-      <motion.div
-        className={className}
-        style={{
-          transformStyle: "preserve-3d",
-          rotateX: springRotateX,
-          rotateY: springRotateY,
-        }}
-      >
+      <div className={cn("relative", className)}>
         {children}
-      </motion.div>
+        {!reduceMotion && (
+          <>
+            <div
+              aria-hidden="true"
+              className="spotlight-surface pointer-events-none absolute inset-0 z-10 rounded-xl opacity-0 transition-opacity duration-300 group-hover/spotlight:opacity-100"
+            />
+            <div
+              aria-hidden="true"
+              className="spotlight-border pointer-events-none absolute inset-0 z-10 rounded-xl opacity-0 transition-opacity duration-300 group-hover/spotlight:opacity-100"
+            />
+          </>
+        )}
+      </div>
     </div>
   );
 }
 
 export function CardBody({ children, className }: CardBodyProps) {
-  return (
-    <motion.div
-      className={className}
-      style={{ transformStyle: "preserve-3d" }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={cn("relative", className)}>{children}</div>;
 }
 
-export function CardItem({
-  children,
-  className,
-  translateZ = 0,
-}: CardItemProps) {
-  return (
-    <motion.div
-      className={className}
-      style={{ transform: `translateZ(${translateZ}px)` }}
-    >
-      {children}
-    </motion.div>
-  );
+export function CardItem({ children, className }: CardItemProps) {
+  return <div className={cn("relative z-20", className)}>{children}</div>;
 }

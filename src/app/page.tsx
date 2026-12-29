@@ -7,6 +7,7 @@ import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { BackToTop } from "@/components/layout/back-to-top";
 import { LoadingScreen } from "@/components/loading-screen";
 import { Hero } from "@/components/sections/hero";
+import { ScaleTransition } from "@/components/sections/scale-transition";
 import { About } from "@/components/sections/about";
 import { TechStack } from "@/components/sections/tech-stack";
 import { Projects } from "@/components/sections/projects";
@@ -32,6 +33,7 @@ export default function Home() {
 
       <main>
         <Hero />
+        <ScaleTransition />
         <About />
         <TechStack />
         <Projects />

@@ -54,12 +54,12 @@ export function Timeline() {
                     isRight ? "md:ml-auto" : ""
                   }`}
                 >
-                  <div className="card-hover rounded-xl border p-4 sm:p-5">
+                  <div className="card-hover rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4 sm:p-5">
                     <div className="mb-2 flex items-center gap-2">
-                      <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[hsl(var(--muted))]">
+                      <div className="flex h-7 w-7 items-center justify-center rounded-md border border-[hsl(var(--border)/0.7)] bg-[hsl(var(--muted))]">
                         <Icon className="h-3.5 w-3.5 text-[hsl(var(--muted-foreground))]" />
                       </div>
-                      <span className="font-mono text-xs text-[hsl(var(--muted-foreground))]">
+                      <span className="font-mono text-xs tabular-nums text-[hsl(var(--muted-foreground))]">
                         {entry.year}
                       </span>
                     </div>

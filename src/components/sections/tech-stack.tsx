@@ -25,7 +25,7 @@ export function TechStack() {
             <motion.div
               key={category.category}
               variants={staggerItem}
-              className="card-hover rounded-xl border p-5"
+              className="card-hover rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5"
             >
               <div className="mb-1 text-xs font-medium uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
                 {category.category}

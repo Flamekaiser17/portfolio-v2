@@ -43,28 +43,30 @@ export function About() {
             viewport={{ once: true, margin: "-50px" }}
             className="lg:col-span-2"
           >
-            <div className="rounded-xl border p-6">
-              <h3 className="mb-4 text-sm font-medium uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+            <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6">
+              <h3 className="mb-4 text-xs font-medium uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
                 Focus Areas
               </h3>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5">
                 {ABOUT_FOCUS.map((area) => (
                   <span
                     key={area}
-                    className="rounded-md border bg-[hsl(var(--muted))] px-3 py-1.5 text-sm"
+                    className="rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--muted)/0.6)] px-2.5 py-1 font-mono text-xs text-[hsl(var(--foreground))]"
                   >
                     {area}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-8 grid grid-cols-3 gap-4">
+              <div className="mt-6 grid grid-cols-3 gap-3 border-t border-[hsl(var(--border)/0.6)] pt-6">
                 {STATS.map((stat) => (
                   <AnimatedCounter
                     key={stat.label}
                     value={stat.value}
+                    decimals={stat.decimals}
+                    suffix={stat.suffix}
                     label={stat.label}
-                    suffix="+"
+                    detail={stat.detail}
                   />
                 ))}
               </div>
